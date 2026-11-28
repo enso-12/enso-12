@@ -25,6 +25,18 @@ Systems engineer who turns business problems into working products — from requ
 | **Lang Study** <sub>private</sub> | 每天读一页、录音、复述、自动整理生词的语言学习站 · Daily reading & shadowing app with AI-curated vocabulary | Python · FastAPI · SQLite · Docker · AWS EC2 |
 | **FE Study** <sub>private</sub> | 基本情報技術者試験 学习站：番茄钟、讲解、真题、错题本 · Exam-prep site with pomodoro, explanations and past papers | Python · HTML · JavaScript |
 
+### 🏗️ How I ship — two deployment models
+
+按需求选架构：纯内容用无服务器，需要后端和数据就自建。<br>
+Pick the architecture by the requirement: serverless for content, self-hosted when you need a backend and data.
+
+| | **円相笔记** — static & serverless | **Lang Study / FE Study** — full-stack & self-hosted |
+|---|---|---|
+| **Architecture** | Astro builds static HTML → served by Cloudflare Workers (Static Assets) on the global edge | Python backends (FastAPI + SQLite in Docker; a lightweight service under systemd) behind an nginx reverse proxy with HTTPS, on one AWS EC2 instance |
+| **Deploy** | `git push` → Cloudflare builds and deploys automatically | One scripted deploy over SSH: build → swap container → health check → auto-rollback on failure |
+| **Why** | Content only: no server to maintain, fast everywhere, free tier | Needs APIs, a database and private study data; two apps share one server under separate paths |
+| **Ops** | Nothing to run | Scripted database backups, health checks, access control |
+
 ### 🛠️ Tech
 
 ![Java](https://img.shields.io/badge/Java-007396?style=flat&logo=openjdk&logoColor=white)
